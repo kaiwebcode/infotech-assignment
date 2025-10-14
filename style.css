@@ -489,9 +489,10 @@ a {
   position: relative;
   border-radius: var(--radius-2xl);
   overflow: hidden;
-  /* background: linear-gradient(135deg, #ffe5ed, #ffd4e1); */
-  background-image: url(assets/image\ copy\ 6.png);
-  padding: 48px;
+  padding: 0; /* remove extra padding to make the image occupy more space */
+  width: 100%;
+  max-width: 600px; /* increased width */
+  margin: 0 auto;
 }
 
 @media (min-width: 768px) {
@@ -500,19 +501,41 @@ a {
   }
 }
 
-@media (min-width: 1024px) {
+/* @media (min-width: 1024px) {
   .hero-image-wrapper {
     padding: 80px;
   }
-}
+} */
 
 .hero-image {
-  position: relative;
-  z-index: 0;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.15));
+  object-fit: cover;
+  transform: scale(1.1); /* slightly zoom in for bolder effect */
+  transition: transform 0.3s ease;
+  /* filter: drop-shadow(0 25px 50px rgba(0, 0, 0, 0.15)); */
 }
+
+.hero-image:hover {
+  transform: scale(1.15); /* hover zoom for a modern look */
+}
+
+/* Bigger image on larger screens */
+@media (min-width: 1024px) {
+  .hero-image {
+    max-width: 750px; /* make it even larger on desktop */
+  }
+}
+
+/* Slightly reduce on small screens */
+@media (max-width: 768px) {
+  .hero-image {
+    max-width: 90%;
+    padding: 0%;
+    margin: 0 auto;
+  }
+}
+
 
 /* Rating Card */
 .rating-card {
@@ -700,7 +723,7 @@ a {
   font-size: 16px;
   font-weight: 600;
   color: black;
-  background-color: #fd92a4;
+  background-color: #fed1d8;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin-bottom: 16px;
@@ -797,4 +820,11 @@ a {
    ======================================== */
 .text-primary {
   color: var(--color-primary);
+}
+
+.underline {
+  width: 100%;
+  max-width: 300px;
+  margin-top: -10px;
+  margin-left: 2px;
 }
